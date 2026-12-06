@@ -20,9 +20,9 @@ C013,3. Publish contributions as contestable nominations,factual,e3dfecd164dcccf
 C014,3. Publish contributions as contestable nominations,factual,3df46e2e3b3bc05345d865824e1bba904dd4fc0ecaaf1bc26a2e751fd663d198,E001;E002;E003;E013,unverified,not_estimated,not_applicable
 C015,3. Publish contributions as contestable nominations,factual,3a5e32db6ecc63e2bb31ba0c7c46f35e743a4ceb7c2a86b2e34a3a5a3ca591fe,E001;E003,unverified,not_estimated,not_applicable
 C016,"4. Incentives for honesty, care and competence",factual,4893a163762bc276893b6dc3dc655cb5ee7dd2c0d1931ca943778235856f7ee6,E002,unverified,not_estimated,not_applicable
-C017,"4. Incentives for honesty, care and competence",factual,4de166aa7324f0bdc9aeb6d2e1105348fb889fae4f07a983273950988dcac43c,E002;E003,unverified,not_estimated,not_applicable
+C017,"4. Incentives for honesty, care and competence",factual,01d298cb04df45b3d48d8928e32a48e35dd979230d79464724cef79a58d3853a,E002;E003;E015,unverified,not_estimated,not_applicable
 C018,"4. Incentives for honesty, care and competence",factual,a22a67ccaa2b2bd40ca6f6eda638afb22012abb4edc6fc1ac2c24e9825eeec55,E002;E003,unverified,not_estimated,not_applicable
-C046,"4. Incentives for honesty, care and competence",numeric,8f58b9f71c70e0104bedb49feed2ef6613f96cac73ecc927fb2e0657d3c91f8c,E002;E003,unverified,not_estimated,descriptive
+C046,"4. Incentives for honesty, care and competence",numeric,63277a742e6624c41cf41978f058ef452dd37cbabfbbb84119883e3289654901,E002;E003;E015,unverified,not_estimated,descriptive
 C019,"4. Incentives for honesty, care and competence",interpretive,3a4aab28a35104517349089dde7b2861d3236bb2daf5a9fa6b7f7ddfc44dd3e7,E002;E003,unverified,not_estimated,not_applicable
 C020,"4. Incentives for honesty, care and competence",factual,3563100756b6b398cf3ad56f289580f4ae075fa77894933a6158fb36103b1ace,E001;E002;E006;E011,unverified,not_estimated,not_applicable
 C021,"4. Incentives for honesty, care and competence",interpretive,6025e15374843dfc98f39f403828e6e20e3750e185078d1a6bcc7b96885cfe36,E007,unverified,not_estimated,not_applicable
