@@ -30,7 +30,7 @@ Application funding rules distinguish prospective allocation from amounts alread
 
 The foundational paper's Relevance layer owns drafting, quorum, service fees, penalties, rounding and public appeal settlement. Utility-token collateral and redistribution use a ledger separate from ether (ETH) jury-service funds and appeal capital. Reference fee and workload values are defined in the paper; application documents refer to those definitions. Workload assumptions are not proof of effort, and fixed service fees do not establish truthful or competent assessment.
 
-Each pool defines its own relevance rubric and numeric interpretation. A direct proportional funding application uses scores as relative allocation weights, subject to its eligibility and cap rules. The Truth Post feed uses its separate ranking formula. Neither allocation weights nor coherence measure public benefit directly.
+Each pool defines its own relevance rubric and numeric interpretation. A direct proportional funding application uses scores as relative allocation weights, subject to its eligibility and cap rules. Truth Post owns feed admission and ranking. Only eligible main-feed claims enter its confidence comparison. Neither allocation weights nor coherence measure public benefit directly.
 
 Ordinary attempts already drawn before exit and funded contested appeal chains retain the continuation rights specified in the paper. Continuation preserves pinned assessments and financial commitments without restoring the closed item's eligibility. Earned jury fees, contribution refunds, backer payouts and beneficiary earnings remain distinct obligations. Unused reservations return through their original funding paths; assigned but unclaimed entitlements are not reusable funds.
 

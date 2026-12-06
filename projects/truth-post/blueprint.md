@@ -585,7 +585,7 @@ Derived fields:
 - `confidenceIntegral` (read from `Claim`)
 - `lastAccrualBlock` (read from `Claim.lastConfidenceAccrualBlock`)
 - `accrualState` (read from `Claim.confidenceAccrualState`)
-- `displayPercentile` (indexer-computed)
+- `displayPercentile` (computed for main-feed-eligible claims by Flow I, otherwise absent)
 
 Authority:
 
@@ -890,17 +890,16 @@ Design note:
 - linear bonded stake-time is intentional
 - confidence measures accumulated capital-at-risk exposure, not accuracy or credibility; the absence of challenge is not evidence of accuracy and may reflect insufficient scrutiny
 - `feedScore` uses confidence as a weight because higher-bond, longer-lived claims have been more exposed to potential challenge, not because they are more likely to be true
-- a large bond is not by itself sufficient for main-feed dominance at a single moment because main-feed ranking still multiplies confidence by curator-produced relevance
+- even a large bond alone cannot secure a top position in the default ordering, which also depends on curator-assessed relevance
 - however, linear non-decaying confidence does create incumbency pressure: older high-bond claims can accumulate durable percentile advantages over newer claims
 - this blueprint does not yet justify stronger claims about steady-state newcomer catch-up, percentile compression, or long-run feed churn under realistic claim arrival and withdrawal rates
 
 Display logic:
 
-- indexers compute `confidencePercentile` within each active pool
-- interfaces display both `C_raw` and percentile
-- the default Truth Post frontend uses percentile in ranking and raw score in detail pages
+- indexers compute the main-feed confidence percentile under Flow I
+- claim details display `C_raw` and, when the claim qualifies for the main feed, its percentile
 
-There is no protocol-level hard cutoff such as "$5 = noise." Low-bond claims simply sit lower in the pool's confidence distribution and therefore contribute weakly to feed ranking unless they also earn high relevance. Any fixed visibility cutoff is an interface choice, not a protocol constant.
+There is no protocol-level hard cutoff such as "$5 = noise." A small bond accumulates raw confidence more slowly. That can lower an eligible claim’s position in the default ordering. Any fixed visibility cutoff is an interface choice, not a protocol constant.
 
 ### Flow D: Challenge, Dispute, Appeals, Finality
 
@@ -1193,11 +1192,12 @@ Default inclusion rules:
 
 A revision without its own adopted relevance score MUST remain accessible through direct links or pool-level pending views, but MUST NOT enter score-dependent ranking or receive new score-dependent funding. It MUST NOT inherit any older revision's score, including as a labeled provisional proxy, or receive a synthetic score. An absent score and an adopted score of 0.00 are distinct. The main-feed formula below applies only after the current revision meets the score and ordinary eligibility conditions; it MUST NOT coerce an absent score to zero. Admission uses the existing score-adoption rules and does not impose an additional chain-finality wait. Pre-edit accrued beneficiary funding follows the preservation rule in Flow F-bis, including its existing holdbacks and accuracy-challenge conditions. This does not fund the new revision or alter the older revision's appeal settlement.
 
-Default main-feed score:
+At a given block, the comparison set contains exactly the claims eligible for that pool's main feed. For a claim in a nonempty set of size `N`, let `lower` count claims with a smaller raw confidence score and `tied` count all claims with the same score, including the claim itself. Its confidence percentile, expressed as a fraction, is `(lower + tied / 2) / N`. An empty feed has no percentiles. For raw scores of 10, 20, 20 and 40, both claims at 20 have a percentile of 0.5. If every score ties, every claim receives 0.5 and their relevance determines the default order.
 
-```text
-feedScore = relevanceScore * confidencePercentile
-```
+The reader can choose between two descending orders over the same eligible set. The interface MUST label the selected order.
+
+- **Relevance weighted by confidence** (default) uses `relevanceScore * confidencePercentile`.
+- **Relevance only** uses `relevanceScore`.
 
 No separate recency multiplier is applied because timeliness belongs inside relevance policy rather than protocol expiry.
 
@@ -1450,6 +1450,4 @@ Both documents separate utility-token staking and penalty redistribution from fi
 - What effort, coordination, concentration, token-value and appeal deviations remain profitable with fixed ETH fees for timely valid reveals and separate utility-token redistribution? The former dispersion-based ETH reward-padding example cannot increase the fixed fee for the same valid revealers and original drawn seats, but this does not establish informative reporting or a truthful equilibrium. Complete the remaining settlement rules before evaluating the revised incentives, tracked in [issue #141](https://github.com/0xferit/manuscript-decentralized-curation/issues/141).
 - Can the proof validity checks, inclusion and processing be implemented with reliable liveness under the paper's provisional proof-duration default? The paper’s fixed exclusive deadline applies regardless of early readiness or delayed completion; timely proofs must be processed before issuance or drafted quorum-failure cancellation, and a bare precommit creates no extension or later claim.
 - Whether the external DDR should remain Kleros v1 indefinitely or later be replaced by a custom adapter-compatible court or a newer Kleros version.
-- Whether future interfaces should expose additional feed formulas beyond `relevanceScore * confidencePercentile`.
-- Exact percentile algorithm, active-set definition, and tie handling for cross-indexer consistency in `confidencePercentile` computation.
 - Whether linear, non-decaying confidence accumulation creates an unacceptable long-run entrenchment effect for older claims, and if so what bounded or alternative weighting scheme would preserve exposure-to-challenge semantics without freezing newcomer competition.
