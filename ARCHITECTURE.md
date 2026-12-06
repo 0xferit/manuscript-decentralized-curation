@@ -24,7 +24,7 @@ The companion cites a released foundational preprint for its research context an
 
 The foundational paper's Accuracy layer owns optimistic publication, bonded challenges and item closure. Structural transaction checks precede publication; semantic claims remain contestable. Closure affects the bonded item and its future eligibility, without banning its publisher or beneficiary from fresh submissions. Reputation is separate from submission eligibility.
 
-Application funding rules distinguish prospective allocation from amounts already earned. The ongoing public-goods profile preserves earned beneficiary entitlements through disputes, revisions and closure. Neither a later assessment nor payment collection may reinterpret an earlier entitlement.
+The public-goods companion owns nomination eligibility, attribution and beneficiary payments. An open challenge preserves eligible earnings. If the court deadline passes without a final ruling and only the nominator missed a required payment, that nomination closes and the challenger receives its bond. With no eligible weight, the beneficiary budget retains unused funds for future scheduled payments. The project designates or replaces its wallet on the same official page. Anyone may trigger collection to the wallet recorded when the funds were earned, including after a revision or closure.
 
 ## Relevance accounting and settlement
 
