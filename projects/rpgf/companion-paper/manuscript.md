@@ -3,8 +3,8 @@ title: "Decentralized Curation for Retroactive Public Goods Funding"
 subtitle: "A Blueprint for Credible Consensus"
 author: "Ferit Tunçer"
 orcid: "0009-0004-1449-9348"
-date: 2026-11-20
-version: 0.3.0
+date: 2026-12-06
+version: working draft
 bibliography: ../../../references.bib
 lang: en
 status: preprint
@@ -24,7 +24,7 @@ header-includes:
     ```
 ---
 
-> This preprint presents a proposed design and evaluation agenda, not a completed experiment or a validated deployment.
+> Working preprint. This paper proposes a design and an evaluation agenda. Deployment and empirical validation remain future work.
 
 ## Abstract
 
@@ -48,7 +48,7 @@ The contribution is a blueprint connecting these operations while keeping their 
 
 ### Scope and status
 
-This paper develops the author's current ongoing-funding design. The parent paper, version 1.3.0, establishes the framework's research context and supplies the shared accuracy, jury and appeal rules. This is a design specification and evaluation agenda, not evidence that historical contracts implement every rule. Detailed provenance and remaining implementation questions are in [the source record](https://github.com/0xferit/manuscript-decentralized-curation/blob/public-goods-v0.3.0/projects/rpgf/companion-paper/source-and-open-questions.md). <!-- [claim:C004] [evidence:E001,E002,E003,E010] -->
+The released parent preprint establishes the framework's research context. Its [working manuscript](https://github.com/0xferit/manuscript-decentralized-curation/blob/main/paper.qmd) specifies the shared accuracy, jury and appeal rules. This companion specifies their use in ongoing funding, including the treatment of earnings and unresolved court cases. The [working source record](https://github.com/0xferit/manuscript-decentralized-curation/blob/main/projects/rpgf/companion-paper/source-and-open-questions.md) identifies the published sources and subsequent author decisions. <!-- [claim:C004] [evidence:E001,E002,E003,E010,E015] -->
 
 ## 2. What the application must configure
 
@@ -76,7 +76,7 @@ For a research-infrastructure pool, the workshop's example asks how much complet
 
 The rubric must say whether it evaluates current reliance, unmet funding need, expected additional benefit or another objective. Combining these without a stated tradeoff leaves jurors answering different questions. If the output becomes a funding weight, the numerical interpretation also matters: a score twice as large produces twice the relative weight under direct proportional allocation only while the requested cap does not bind. That is a policy choice, not a measurement showing twice the public benefit. <!-- [claim:C008] [evidence:E002,E003] -->
 
-Attribution needs comparable clarity. The reference policy assesses the nominated work and avoids counting the same work twice across nominations. It does not exclude distinct contributions merely because they share a beneficiary. The application must identify where money should go, but beneficiary identity alone cannot establish that two descriptions refer to distinct work. Semantic overlap remains an assessment and policy problem. <!-- [claim:C009] [evidence:E005,E010] -->
+Jurors count each contribution once across the pool. When teams jointly produce a dataset, they may submit separate nominations. Jurors apportion the credit for that dataset according to each team's documented contribution, and each team earns its own share. Distinct contributions by the same beneficiary may earn concurrently unless the pool publishes a stricter limit on active nominations per beneficiary. Shared beneficiaries alone do not establish duplication, and separate nominations alone do not establish distinct work. <!-- [claim:C009] [evidence:E005,E010,E015] -->
 
 ## 3. Publish contributions as contestable nominations
 
@@ -90,10 +90,12 @@ An illustrative nomination for a maintained data library could contain:
 | Period | The interval covered by the nomination |
 | Claims | Release existence, specified delivered features and documented downstream integrations |
 | Evidence | Release artifacts, change records and independent integration records |
-| Beneficiary | The eligible recipient identified under the pool's rules |
+| Beneficiary | Donation wallet and link to the official page where the project publishes it |
 | Boundaries | Work shared with other nominations; claims the evidence does not establish |
 
 This is a template example, not a factual claim about an existing project or a universal list of required fields. A pool must publish the evidence and challenge standards its participants will be asked to apply.
+
+A nomination must link to the official page where the project publishes its donation wallet. The project can receive funding at that address without separately accepting the nomination. To replace the wallet for future earnings, the project publishes its replacement on the same official page. This update requires no signature from the previous wallet. <!-- [claim:C052] [evidence:E015] -->
 
 Publication is **optimistic**: satisfying the structural submission rules and posting the required deposit do not certify the claims as true. The claims become exposed to challenges. A violation of an evidence requirement may be challengeable under a template rule, but a missing document does not automatically prove a factual claim false. Testability, evidence sufficiency and truth are related questions with distinct burdens. <!-- [claim:C011] [evidence:E001,E002,E003] -->
 
@@ -102,6 +104,13 @@ Publication is **optimistic**: satisfying the structural submission rules and po
 The nomination deposit makes an adverse accuracy ruling financially consequential. A successful challenge closes that nomination, ends its future funding eligibility and transfers the deposit to the successful fact-checker, who also recovers the counter-stake. This is the incentive: someone who establishes a qualifying problem can be paid from capital the nominator risked. It is not merely an invitation to provide unpaid feedback. <!-- [claim:C012] [evidence:E002,E003,E010] -->
 
 The inherited accuracy rules require the challenger to post the greater of the pool minimum and one quarter of the bond pinned to the challenge, pay a challenge tax set as a pool-configured percentage of that pinned bond and cover the external arbitrator's fee. If the challenge fails, the nomination retains its bond and the counter-stake is divided between the nominator and the pool at the configured ratio. The challenge tax and arbitration fee are sunk costs in either outcome. For a queued challenge, the tax stays in escrow until activation, when it enters the pool budget. These are the shared accuracy-layer cashflows. The pool must publish its parameter values and specify any unresolved arbitrator-timeout behavior. <!-- [claim:C051] [evidence:E002] -->
+
+Each public-goods pool chooses and publishes its court deadline to allow for its court's hearing and appeal schedule. If the court has issued no final ruling by that deadline, the pool closes the challenge according to which party met all payments required of it. A party with no payment due has met its obligation. The activated challenge tax and court fees already spent remain spent. <!-- [claim:C053] [evidence:E015] -->
+
+- **Both parties met their obligations.** Record a timeout without a ruling and return the challenger's counter-stake. The nomination stays active with its bond posted.
+- **Only the challenger met their obligations.** Record that the nomination ended for the nominator's nonpayment. Earnings stop at the deadline. Return the challenger's counter-stake and award them the nominator's bond.
+- **Only the nominator met their obligations.** Record that the challenge ended for the challenger's nonpayment. Divide the forfeited counter-stake between the nominator and the pool at the published unsuccessful-challenge ratio. The nomination stays active with its bond posted.
+- **Neither party met their obligations.** Close the challenge, record that both missed required payments and return the challenger's counter-stake. The nomination stays active with its bond posted. <!-- [claim:C054] [evidence:E015] -->
 
 The expected return still depends on detection, admissible evidence, adjudication, fees and investigation cost. A bounty can be too small to justify scrutiny; a profitable successful case can still have an unattractive expected return before investigation. Defined cashflows create an opportunity for fact-checking, not a guarantee that enough scrutiny will occur. <!-- [claim:C013] [evidence:E001,E002] -->
 
@@ -113,11 +122,11 @@ This design makes correction possible, not inevitable. A nomination that nobody 
 
 Accuracy does not settle importance. Two contributions can both be real and still serve a pool's goal differently. Relevance jurors apply the published rubric to the nominated work and evidence. The selected mechanism draws seats from participants who commit a dedicated utility token, locks the capital backing those seats and collects private score commitments before revelation. Several seats held by one participant increase that participant's weight; they do not create several independent minds. <!-- [claim:C016] [evidence:E002] -->
 
-The parent design uses a weighted mean for the relevance score and a dispersion-dependent band for coherence penalties. The band is centered on the last jury score in the appeal chain, so every committee is graded against the chain's final adjudicated outcome, and locked tokens stay locked until that chain is final. A report outside the band can lose part of its locked tokens. Actual distance-based penalties fund utility-token rewards to coherent participants; there is no independent base token reward in this selected rule. A configured dispersion floor keeps the band from collapsing when reports nearly agree, so tiny differences are not penalized. Agreement is penalized only when an appeal moves the final score away from it; without an appeal, the design cannot distinguish informed agreement from coordinated or uninformed agreement. The parent specification owns the exact formulas and rounding rules. <!-- [claim:C017] [evidence:E002,E003] -->
+The parent design uses a weighted mean for the relevance score and a dispersion-dependent band for coherence penalties. The band is centered on the last jury score in the appeal chain, so every committee is graded against the chain's final adjudicated outcome. A report outside the band can lose part of its locked tokens. Actual distance-based penalties fund utility-token rewards to coherent participants; there is no independent base token reward in this selected rule. A configured dispersion floor keeps the band from collapsing when reports nearly agree, so tiny differences are not penalized. Jurors who agree with one another can still fall outside the band in a divided jury. If every valid report is identical and there is no appeal, the reports incur no distance penalty. The design cannot tell whether that unanimity reflects informed agreement or coordination. The parent specification owns the exact formulas and rounding rules. <!-- [claim:C017] [evidence:E002,E003,E015] -->
 
 Service compensation is separate. In the parent design, a timely valid reveal generates the configured ether (ETH) service fee per represented seat when a valid ruling issues, independently of coherence. The fee belongs to the juror unless a successful premature-disclosure report redirects it to the reporter. It becomes withdrawable at issuance and is not clawed back when an appeal changes the score. A failed-quorum attempt produces no service fee. The fee pays for service; it does not prove that evidence was examined or that the participant understood it. The ETH ledger and utility-token ledger must remain distinct, and their quantities cannot be added as if they were the same asset. <!-- [claim:C018] [evidence:E002,E003] -->
 
-Quorum requires timely valid reveals representing at least 80% of the originally drawn positive weight. An empty draw fails, and there is no minimum number of distinct jurors. One participant controlling sufficient drawn weight can satisfy this coverage rule alone. A drafted attempt also completes a fixed post-reveal period for opening qualifying premature-disclosure proofs before a ruling or quorum-failure settlement. This provides an enforcement opportunity for private reporting, not a guarantee that collusion is detectable. Proof validation and reporting incentives require further evaluation. <!-- [claim:C046] [evidence:E002,E003] -->
+The foundational [relevance layer](https://github.com/0xferit/manuscript-decentralized-curation/blob/main/paper.qmd#relevance-layer) sets quorum by the drawn weight represented in valid reveals. One participant controlling sufficient drawn weight can satisfy this coverage rule alone. A reporter may publish a qualifying premature-disclosure proof immediately, even if the curator never reveals. The proof contributes no voting weight. The round continues and observes its scheduled proof deadline before issuance or quorum-failure settlement. This provides an enforcement opportunity for private reporting, not a guarantee that collusion is detectable. Proof validation and reporting incentives require further evaluation. <!-- [claim:C046] [evidence:E002,E003,E015] -->
 
 ### Three requirements, three different questions
 
@@ -147,7 +156,7 @@ Bounded admission and funding windows have different outcomes. If no position fu
 
 Routine reassessment should occur at a published cadence, with funding and eligibility requirements. The parent's rules prevent it from bypassing an active same-item appeal hold. The next ordinary assessment becomes eligible one full configured cadence after the last applicable hold ends, rather than replaying missed assessments as a backlog; actual execution still requires funding and eligibility. Public interfaces should distinguish a currently adopted score, an appealed ruling, a later pending assessment and a nomination with no score. Missing assessment is not equivalent to a relevance score of zero. <!-- [claim:C026] [evidence:E002,E003] -->
 
-Revision identity is important for both procedures. A later edit cannot change what an earlier jury judged or erase its capital commitments. Each assessment and appeal refers to its pinned content; a new revision needs its own assessment before that score can support new score-dependent funding. The scope and timing of permitted edits must be made explicit by the application. <!-- [claim:C027] [evidence:E002,E003] -->
+Each assessment and appeal concerns its pinned content revision. A nominator may update evidence in place for the same contribution. The new revision needs its own adopted relevance score before it can support new score-dependent funding. Earlier rulings, capital commitments and earnings remain attributed to the revisions that produced them. Changing the work itself requires a fresh nomination with its own bond, initial waiting period and score. For example, evidence of new uses of a library can revise the library nomination, whereas the same team's separate dataset needs a new nomination. <!-- [claim:C027] [evidence:E002,E003,E015] -->
 
 Nomination closure and appeal settlement are also distinct. A previously funded contested appeal chain continues against the historical revision after debunking or permitted withdrawal, without restoring funding eligibility. If closure instead occurs during the initial appeal process before any level was fully contested and funded, that process stops and accepted contributions become refundable; a lone proposed score does not win by forfeiture. An ordinary attempt whose nonempty draw completed before closure also finishes under its existing rules: valid issuance earns the normal service fee and opens its normal first appeal process. If that attempt fails quorum, it produces no score, fee or new appeal window, and no fresh ordinary retry may be drawn for the closed nomination. These distinctions preserve prior commitments without allowing a historical assessment to reactivate a closed nomination. <!-- [claim:C047] [evidence:E002,E003] -->
 
@@ -159,13 +168,15 @@ Let \(r_i\) be nomination \(i\)'s adopted relevance score and \(a_i\) its reques
 
 The shares sum to one. A beneficiary budget \(B\) allocates \(Bp_i\); a flow rate \(F\) implies an earning rate \(Fp_i\), while the eligibility set and weights remain in force. These formulas describe the reference profile rather than a universal requirement of Decentralized Curation. <!-- [claim:C029] [evidence:E002,E003] -->
 
-The cap limits relative weight, not absolute payment. A sole eligible nomination with positive weight receives the full distributable share even if its score is low. If the total eligible weight is zero, the formula supplies no allocation vector; it does not authorize an equal split. Setting the beneficiary budget to zero preserves existing weights and shares for an otherwise unchanged eligibility set, while producing no earnings. <!-- [claim:C030] [evidence:E002,E003] -->
+The cap limits relative weight. A sole eligible nomination with positive weight receives the full scheduled amount even if its score is low. When total eligible weight is zero, nobody earns that period's payment. Its tokens stay in the same beneficiary budget for future scheduled payments. They extend the time the budget can fund the schedule. The first project to qualify earns only from its qualification onward, at the scheduled rate. With zero beneficiary funding, weights and shares can still be recorded, but they produce no earnings. <!-- [claim:C030] [evidence:E002,E003,E015] -->
 
-A nomination can be assessed before it is eligible to earn. A new nomination serves its initial holdback before earning begins. Later adopted increases or decreases change future earning without a fresh holdback. The allocation interface must expose the earning conditions rather than present every curated score as an immediately payable entitlement. <!-- [claim:C031] [evidence:E003,E010] -->
+Before nominations open, each pool chooses and publishes its own initial waiting period. The clock starts when a new nomination goes public, so assessment time counts toward the wait. Earning can begin when the period has elapsed, the current revision has a positive adopted score and the ordinary weight and funding conditions hold. A pending accuracy challenge neither delays first earning nor interrupts an eligible nomination's stream. A later adopted rating changes the prospective rate without restarting the waiting period. <!-- [claim:C031] [evidence:E003,E010,E015] -->
 
 ### Preserve the distinction between earned and prospective funding
 
-Already-earned funding remains owed to the nomination's beneficiary, whether paid or unclaimed. It is immediately claimable during an accuracy dispute or relevance appeal, after revision and after final debunking. Successful debunking ends future eligibility and forfeits the nomination deposit separately; it does not seize past earnings. A later revision or lower score likewise cannot rewrite an earlier beneficiary entitlement. <!-- [claim:C032] [evidence:E003,E010] -->
+Each earning stays attributed to the revision and wallet that earned it. Anyone may trigger payment of the full unpaid amount to that recorded wallet, paying the transaction fee. The caller cannot redirect the payment or take a share. When the project changes its designated wallet, only subsequent earnings go to the replacement. Previously earned amounts, including unclaimed balances, remain payable to the old wallet. <!-- [claim:C055] [evidence:E015] -->
+
+Existing earnings remain immediately claimable during an accuracy challenge or relevance appeal and after revision or closure. Within an accuracy dispute, only a final adverse ruling or the specified nominator-nonpayment outcome ends future eligibility. Earnings through closure stay owed. A later revision or lower score likewise cannot rewrite an earlier entitlement. <!-- [claim:C032] [evidence:E003,E010,E015] -->
 
 The application should display the following separately:
 
@@ -238,7 +249,7 @@ Scientific Agent Skills informed the drafting and evidence workflow [@kassis2026
 
 ## References
 
-The parent paper establishes the framework context [@tuncer2026decentralizedcuration]. Kleros and peer prediction supply related mechanism literature [@kleros2019shortpaper; @miller2005peerprediction]. Source identifiers and inspection scope appear in the [source record](https://github.com/0xferit/manuscript-decentralized-curation/blob/public-goods-v0.3.0/projects/rpgf/companion-paper/source-and-open-questions.md). <!-- [claim:C050] [evidence:E001,E006,E007] -->
+The parent paper establishes the framework context [@tuncer2026decentralizedcuration]. Kleros and peer prediction supply related mechanism literature [@kleros2019shortpaper; @miller2005peerprediction]. The sources inspected for the published preprint are identified in its [archived source record](https://github.com/0xferit/manuscript-decentralized-curation/blob/public-goods-v0.3.0/projects/rpgf/companion-paper/source-and-open-questions.md). <!-- [claim:C050] [evidence:E001,E006,E007] -->
 
 ::: {#refs}
 :::

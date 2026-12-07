@@ -3,7 +3,7 @@ title: "Truth Post: Protocol Blueprint"
 author:
   - name: Ferit Tunçer
     orcid: "0009-0004-1449-9348"
-date-modified: 2026-10-14T00:00:00
+date-modified: 2026-12-06
 ---
 
 ::: {.callout-note appearance="minimal"}
